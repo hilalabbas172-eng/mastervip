@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master VIP</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #0A1A2F;
+      color: #FFFFFF;
+    }
+    header {
+      background: linear-gradient(90deg, #FFD700, #FFC300);
+      padding: 15px;
+      text-align: center;
+    }
+    header img {
+      height: 80px;
+    }
+    h1 {
+      text-align: center;
+      color: #FFD700;
+      margin: 20px 0;
+    }
+    p {
+      text-align: center;
+      font-size: 1.2em;
+      color: #E0E0E0;
+    }
+    .vip-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .vip-card {
+      background: #132540;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+    .vip-card:hover {
+      transform: translateY(-5px);
+    }
+    .vip-card h2 {
+      color: #FFD700;
+    }
+    .vip-card p {
+      margin: 10px 0;
+      color: #B0B0B0;
+    }
+    .vip-btn {
+      background: #FFD700;
+      color: #0A1A2F;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .vip-btn:hover {
+      background: #FFC300;
+      color: #FFFFFF;
+    }
+    footer {
+      margin-top: 40px;
+      background: #132540;
+      text-align: center;
+      padding: 15px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Master VIP Logo">
+  </header>
+
+  <h1>Welcome to Master VIP</h1>
+  <p>Select your VIP level and start your investment journey today.</p>
+
+  <div class="vip-container">
+    <div class="vip-card">
+      <h2>VIP 1</h2>
+      <p>Daily Profit: 8%</p>
+      <button class="vip-btn">Join VIP 1</button>
+    </div>
+    <div class="vip-card">
+      <h2>VIP 2</h2>
+      <p>Daily Profit: 10%</p>
+      <button class="vip-btn">Join VIP 2</button>
+    </div>
+    <div class="vip-card">
+      <h2>VIP 3</h2>
+      <p>Daily Profit: 12%</p>
+      <button class="vip-btn">Join VIP 3</button>
+    </div>
+    <div class="vip-card">
+      <h2>VIP 4</h2>
+      <p>Daily Profit: 14%</p>
+      <button class="vip-btn">Join VIP 4</button>
+    </div>
+    <div class="vip-card">
+      <h2>VIP 5</h2>
+      <p>Daily Profit: 15%</p>
+      <button class="vip-btn">Join VIP 5</button>
+    </div>
+    <div class="vip-card">
+      <h2>VIP 6</h2>
+      <p>Daily Profit: 16%</p>
+      <button class="vip-btn">Join VIP 6</button>
+    </div>
+    <div class="vip-card">
+      <h2>VIP 7</h2>
+      <p>Daily Profit: 17%</p>
+      <button class="vip-btn">Join VIP 7</button>
+    </div>
+    <div class="vip-card">
+      <h2>VIP 8</h2>
+      <p>Daily Profit: 18%</p>
+      <button class="vip-btn">Join VIP 8</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Master VIP – All Rights Reserved
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master VIP Admin</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#0A1A2F; color:#FFF; }
+    header { background: linear-gradient(90deg, #FFD700, #FFC300); padding:15px; text-align:center; }
+    header img { height:60px; }
+    h1 { text-align:center; margin:20px 0; color:#FFD700; }
+    table { width:90%; margin:20px auto; border-collapse:collapse; background:#132540; border-radius:10px; overflow:hidden; }
+    th, td { padding:12px; text-align:center; border-bottom:1px solid #2C3E50; }
+    th { background:#FFD700; color:#0A1A2F; }
+    tr:hover { background:#1C2F4A; }
+    .btn { padding:8px 16px; border:none; border-radius:20px; font-weight:bold; cursor:pointer; }
+    .btn-approve { background:#27ae60; color:white; }
+    .btn-reject { background:#e74c3c; color:white; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Master VIP Logo">
+  </header>
+
+  <h1>Admin Dashboard – Withdraw Requests</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Requested At</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="withdrawals-body"></tbody>
+  </table>
+
+  <script>
+    const API_BASE = "http://localhost:5000/api"; // غيّرها إذا السيرفر مرفوع أونلاين
+
+    async function fetchWithdrawals() {
+      const res = await fetch(`${API_BASE}/withdrawals`);
+      const data = await res.json();
+      const tbody = document.getElementById("withdrawals-body");
+      tbody.innerHTML = "";
+
+      data.forEach(w => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${w.userEmail}</td>
+          <td>${w.amount} USDT</td>
+          <td>${w.status}</td>
+          <td>${new Date(w.requestedAt).toLocaleString()}</td>
+          <td>
+            <button class="btn btn-approve" onclick="updateWithdrawal('${w._id}', 'approve')">Approve</button>
+            <button class="btn btn-reject" onclick="updateWithdrawal('${w._id}', 'reject')">Reject</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    async function updateWithdrawal(id, action) {
+      await fetch(`${API_BASE}/withdrawals/${id}/action`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action })
+      });
+      fetchWithdrawals();
+    }
+
+    // أول ما يفتح الأدمن، نجيب البيانات
+    fetchWithdrawals();
+  </script>
+</body>
+</html>

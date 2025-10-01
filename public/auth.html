@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master VIP - Login / Register</title>
+  <style>
+    body { margin:0; font-family:Arial, sans-serif; background:#0A1A2F; color:#FFF; display:flex; justify-content:center; align-items:center; height:100vh; }
+    .container { background:#132540; padding:30px; border-radius:12px; width:350px; box-shadow:0 4px 10px rgba(0,0,0,0.5); }
+    h2 { color:#FFD700; text-align:center; }
+    input { width:100%; padding:12px; margin:10px 0; border:none; border-radius:8px; }
+    button { width:100%; padding:12px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px; }
+    .btn-login { background:#FFD700; color:#0A1A2F; }
+    .btn-register { background:#27ae60; color:#FFF; }
+    p { text-align:center; margin-top:15px; }
+    a { color:#FFD700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="form-title">Login</h2>
+    <form id="auth-form">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+    <p id="toggle-text">Don't have an account? <a href="#" onclick="toggleForm()">Register</a></p>
+  </div>
+
+  <script>
+    let isLogin = true;
+    const API_BASE = "";
+
+    function toggleForm() {
+      const title = document.getElementById("form-title");
+      const form = document.getElementById("auth-form");
+      const toggleText = document.getElementById("toggle-text");
+      if (isLogin) {
+        title.innerText = "Register";
+        form.innerHTML = `
+          <input type="email" id="email" placeholder="Email" required>
+          <input type="password" id="password" placeholder="Password" required>
+          <input type="text" id="referralCode" placeholder="Referral Code (optional)">
+          <button type="submit" class="btn-register">Register</button>
+        `;
+        toggleText.innerHTML = `Already have an account? <a href="#" onclick="toggleForm()">Login</a>`;
+        isLogin = false;
+      } else {
+        title.innerText = "Login";
+        form.innerHTML = `
+          <input type="email" id="email" placeholder="Email" required>
+          <input type="password" id="password" placeholder="Password" required>
+          <button type="submit" class="btn-login">Login</button>
+        `;
+        toggleText.innerHTML = `Don't have an account? <a href="#" onclick="toggleForm()">Register</a>`;
+        isLogin = true;
+      }
+      attachFormHandler();
+    }
+
+    function attachFormHandler() {
+      const form = document.getElementById("auth-form");
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const referralCode = document.getElementById("referralCode")?.value;
+
+        if (isLogin) {
+          const res = await fetch(`${API_BASE}/api/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          alert(data.message);
+        } else {
+          const res = await fetch(`${API_BASE}/api/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password, referralCode })
+          });
+          const data = await res.json();
+          alert(data.message + " | Your referral code: " + data.referralCode);
+        }
+      };
+    }
+
+    attachFormHandler();
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master VIP - Referrals</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#0A1A2F; color:#FFF; padding:20px; }
+    h1 { color:#FFD700; }
+    .card { background:#132540; padding:20px; border-radius:10px; margin-top:20px; }
+    ul { list-style:none; padding:0; }
+    li { background:#1C2F4A; padding:10px; margin:5px 0; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h1>Your Referrals</h1>
+  <div class="card">
+    <p><b>Your Referral Code:</b> <span id="code"></span></p>
+    <p><b>Invite Link:</b> <span id="link"></span></p>
+    <p><b>Total Referred:</b> <span id="count"></span></p>
+    <h3>Referred Users:</h3>
+    <ul id="users"></ul>
+  </div>
+
+  <script>
+    const API_BASE = "";
+    const email = prompt("Enter your email to view referrals:");
+
+    async function fetchReferrals() {
+      const res = await fetch(`${API_BASE}/api/referrals/${email}`);
+      const data = await res.json();
+      document.getElementById("code").innerText = data.referralCode;
+      document.getElementById("link").innerText = window.location.origin + "/auth.html?ref=" + data.referralCode;
+      document.getElementById("count").innerText = data.referredCount;
+      const ul = document.getElementById("users");
+      ul.innerHTML = "";
+      data.referredUsers.forEach(u => {
+        const li = document.createElement("li");
+        li.innerText = u.email;
+        ul.appendChild(li);
+      });
+    }
+    fetchReferrals();
+  </script>
+</body>
+</html>
